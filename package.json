@@ -1,0 +1,16 @@
+{
+  "name": "prospecting-calculator",
+  "version": "1.0.0",
+  "description": "Prospecting drop rate calculator with auto-scraper",
+  "scripts": {
+    "scrape": "node scraper.js",
+    "server": "python -m http.server 8000"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {},
+  "author": "",
+  "license": "MIT"
+}

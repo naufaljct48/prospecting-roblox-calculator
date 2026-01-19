@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prospecting Calculator | Last Version 19/01/2026</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Plus Jakarta Sans Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              jakarta: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+            colors: {
+              rarity: {
+                common: "#9aa0a6",
+                uncommon: "#34a853",
+                rare: "#4285f4",
+                epic: "#a142f4",
+                legendary: "#fbbc04",
+                mythic: "#ff00ff",
+                exotic: "#ea4335",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      .gradient-mythic {
+        background: linear-gradient(
+          90deg,
+          red,
+          orange,
+          yellow,
+          green,
+          blue,
+          indigo,
+          violet
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .bg-gradient-mythic {
+        background: linear-gradient(
+          90deg,
+          red,
+          orange,
+          yellow,
+          green,
+          blue,
+          indigo,
+          violet
+        );
+      }
+
+      /* Custom scrollbar */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 4px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .dark .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 min-h-screen transition-colors duration-300"
+  >
+    <!-- Theme Toggle -->
+    <button
+      id="themeToggle"
+      class="fixed top-6 right-6 z-50 bg-white dark:bg-slate-800 p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+    >
+      <i data-lucide="sun" class="w-5 h-5 text-amber-500 dark:hidden"></i>
+      <i
+        data-lucide="moon"
+        class="w-5 h-5 text-slate-300 hidden dark:block"
+      ></i>
+    </button>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+      <!-- Header -->
+      <header class="text-center mb-12 animate-fade-in">
+        <h1
+          class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent mb-4 pb-2 inline-block"
+        >
+          Prospecting Calculator
+        </h1>
+        <p class="text-slate-600 dark:text-slate-400 text-lg font-medium">
+          Last Version: 19/01/2026
+        </p>
+        <p class="text-slate-500 dark:text-slate-500 mt-2">
+          Enter your
+          <span class="font-semibold text-blue-600 dark:text-blue-400"
+            >Luck</span
+          >
+          and
+          <span class="font-semibold text-purple-600 dark:text-purple-400"
+            >Capacity</span
+          >
+          to calculate drop rates
+        </p>
+      </header>
+
+      <!-- Stats Card -->
+      <div
+        class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 mb-8 border border-slate-200 dark:border-slate-700"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Luck Input -->
+          <div>
+            <label
+              for="luck"
+              class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4 text-blue-500"></i>
+              Luck
+            </label>
+            <input
+              type="number"
+              id="luck"
+              value="10"
+              min="0"
+              step="any"
+              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-slate-900 dark:text-slate-100 font-semibold text-lg"
+            />
+          </div>
+
+          <!-- Capacity Input -->
+          <div>
+            <label
+              for="capacity"
+              class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2"
+            >
+              <i data-lucide="package" class="w-4 h-4 text-purple-500"></i>
+              Capacity
+            </label>
+            <input
+              type="number"
+              id="capacity"
+              value="25"
+              min="0"
+              step="any"
+              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all text-slate-900 dark:text-slate-100 font-semibold text-lg"
+            />
+          </div>
+        </div>
+
+        <!-- Stats Summary -->
+        <div
+          class="flex flex-wrap gap-4 items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700"
+        >
+          <div
+            class="flex items-center gap-2 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 px-5 py-3 rounded-xl"
+          >
+            <i data-lucide="zap" class="w-5 h-5 text-amber-500"></i>
+            <span class="font-bold text-slate-700 dark:text-slate-300"
+              >Rolls per attempt:</span
+            >
+            <span
+              id="rollsPerAttempt"
+              class="font-black text-xl text-blue-600 dark:text-blue-400"
+              >32.5</span
+            >
+          </div>
+
+          <div
+            id="bestLocationBadge"
+            class="flex items-center gap-2 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950 dark:to-teal-950 px-5 py-3 rounded-xl"
+          >
+            <i data-lucide="map-pin" class="w-5 h-5 text-emerald-500"></i>
+            <span class="font-bold text-slate-700 dark:text-slate-300"
+              >Best:</span
+            >
+            <span class="font-semibold text-emerald-600 dark:text-emerald-400"
+              >Frozen Peak (0.0084%)</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters Card -->
+      <div
+        class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 mb-8 border border-slate-200 dark:border-slate-700"
+      >
+        <!-- Search Bar -->
+        <div class="mb-6">
+          <label
+            for="search"
+            class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2"
+          >
+            <i data-lucide="search" class="w-4 h-4"></i>
+            Search Mineral
+          </label>
+          <input
+            type="text"
+            id="search"
+            placeholder="Type mineral name..."
+            class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-slate-900 dark:text-slate-100"
+          />
+        </div>
+
+        <!-- Filters Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Rarity Filter -->
+          <div>
+            <label
+              for="rarityFilter"
+              class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2"
+            >
+              <i data-lucide="star" class="w-4 h-4"></i>
+              Rarity
+            </label>
+            <select
+              id="rarityFilter"
+              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-slate-900 dark:text-slate-100 font-bold"
+            >
+              <option value="">All Rarities</option>
+              <option value="comun" class="font-bold" style="color: #9ca3af">
+                ⚪ Common
+              </option>
+              <option
+                value="poco_comun"
+                class="font-bold"
+                style="color: #34d399"
+              >
+                🟢 Uncommon
+              </option>
+              <option value="raro" class="font-bold" style="color: #60a5fa">
+                🔵 Rare
+              </option>
+              <option value="epico" class="font-bold" style="color: #c084fc">
+                🟣 Epic
+              </option>
+              <option
+                value="legendario"
+                class="font-bold"
+                style="color: #fbbf24"
+              >
+                🟡 Legendary
+              </option>
+              <option
+                value="mitico"
+                class="font-bold"
+                style="
+                  background: linear-gradient(
+                    90deg,
+                    #ef4444,
+                    #f59e0b,
+                    #eab308,
+                    #84cc16,
+                    #06b6d4,
+                    #3b82f6,
+                    #8b5cf6
+                  );
+                  -webkit-background-clip: text;
+                  color: transparent;
+                "
+              >
+                🌈 Mythic
+              </option>
+              <option value="exotico" class="font-bold" style="color: #f87171">
+                🔴 Exotic
+              </option>
+            </select>
+          </div>
+
+          <!-- Mineral Select -->
+          <div>
+            <label
+              for="mineralSelect"
+              class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2"
+            >
+              <i data-lucide="gem" class="w-4 h-4"></i>
+              Select Mineral
+            </label>
+            <select
+              id="mineralSelect"
+              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-slate-900 dark:text-slate-100 font-medium custom-scrollbar"
+            >
+              <!-- Options will be populated by JavaScript -->
+            </select>
+          </div>
+
+          <!-- Location Filter -->
+          <div>
+            <label
+              for="locationFilter"
+              class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2"
+            >
+              <i data-lucide="map" class="w-4 h-4"></i>
+              Location
+            </label>
+            <select
+              id="locationFilter"
+              class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-slate-900 dark:text-slate-100 font-medium custom-scrollbar"
+            >
+              <option value="">All Locations</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Selected Mineral Info -->
+        <div
+          class="mt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-slate-700"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-slate-600 dark:text-slate-400 font-medium"
+              >Selected:</span
+            >
+            <span
+              id="selectedMineralName"
+              class="text-2xl font-black text-slate-800 dark:text-slate-100"
+              >Aetherite</span
+            >
+            <span
+              id="selectedMineralRarity"
+              class="px-4 py-1 rounded-full text-sm font-bold bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-100"
+              >Legendary</span
+            >
+          </div>
+
+          <button
+            id="advancedToggle"
+            class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-all font-semibold text-slate-700 dark:text-slate-300"
+          >
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Advanced</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div
+        class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden border border-slate-200 dark:border-slate-700"
+      >
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full">
+            <thead
+              class="bg-slate-50 dark:bg-slate-900 border-b-2 border-slate-200 dark:border-slate-700"
+            >
+              <tr>
+                <th
+                  class="px-6 py-4 text-left text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                >
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    Location
+                  </div>
+                </th>
+                <th
+                  class="px-6 py-4 text-right text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                >
+                  Base Chance
+                </th>
+                <th
+                  class="px-6 py-4 text-right text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                >
+                  Per Attempt
+                </th>
+                <th
+                  class="px-6 py-4 text-right text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                >
+                  50% Drop
+                </th>
+                <th
+                  class="px-6 py-4 text-right text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider"
+                >
+                  90% Drop
+                </th>
+              </tr>
+            </thead>
+            <tbody
+              id="resultsTable"
+              class="divide-y divide-slate-200 dark:divide-slate-700"
+            >
+              <!-- Table rows will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="text-center mt-12 text-slate-500 dark:text-slate-600">
+        <p class="font-medium">Data sourced from Prospecting Wiki</p>
+      </footer>
+    </div>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Theme Management
+      const themeToggle = document.getElementById("themeToggle");
+      const html = document.documentElement;
+
+      // Check for saved theme preference or default to 'light' mode
+      const currentTheme = localStorage.getItem("theme") || "light";
+      if (currentTheme === "dark") {
+        html.classList.add("dark");
+      }
+
+      themeToggle.addEventListener("click", () => {
+        html.classList.toggle("dark");
+        const theme = html.classList.contains("dark") ? "dark" : "light";
+        localStorage.setItem("theme", theme);
+        lucide.createIcons();
+      });
+
+      // Global Variables
+      let mineralsData = [];
+      let filteredMinerals = [];
+      let selectedMineral = null;
+      let advancedMode = false;
+
+      // Rarity Colors
+      const rarityColors = {
+        comun: {
+          name: "Common",
+          color:
+            "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300",
+          emoji: "⚪",
+          textColor: "text-slate-500 dark:text-slate-400",
+        },
+        poco_comun: {
+          name: "Uncommon",
+          color:
+            "bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300",
+          emoji: "🟢",
+          textColor: "text-green-600 dark:text-green-400",
+        },
+        raro: {
+          name: "Rare",
+          color:
+            "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300",
+          emoji: "🔵",
+          textColor: "text-blue-600 dark:text-blue-400",
+        },
+        epico: {
+          name: "Epic",
+          color:
+            "bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300",
+          emoji: "🟣",
+          textColor: "text-purple-600 dark:text-purple-400",
+        },
+        legendario: {
+          name: "Legendary",
+          color:
+            "bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300",
+          emoji: "🟡",
+          textColor: "text-amber-600 dark:text-amber-400",
+        },
+        mitico: {
+          name: "Mythic",
+          color: "bg-gradient-mythic text-white",
+          emoji: "🌈",
+          textColor: "gradient-mythic",
+        },
+        exotico: {
+          name: "Exotic",
+          color:
+            "bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300",
+          emoji: "🔴",
+          textColor: "text-rose-600 dark:text-rose-400",
+        },
+      };
+
+      // Location Colors
+      const locationColors = {
+        "Abyssal Depths": "#4B0082",
+        "Azuralite Oasis": "#1aa7ff",
+        "Crystal Cavern River": "#2e7df7",
+        "Crystal Caverns": "#1aa7ff",
+        "Deeproot Spring": "#b7ca00",
+        "Fortune River": "#f1c232",
+        "Fortune River Delta": "#00bcd4",
+        "Frostbite River": "#56a8ff",
+        "Frostbite Waterfall": "#20c4e6",
+        "Frozen Peak": "#6a3cff",
+        "Infernal Heart": "#a31717",
+        "Overgrown Grotto": "#1db14a",
+        "Rubble Creek Deposits": "#9b7b5f",
+        "Rubble Creek Sands": "#caa062",
+        "Sunset Beach": "#f39c12",
+        "The Magma Furnace": "#d32f2f",
+        "The Void": "#bfbfbf",
+        "Volcanic Sands": "#ff7a00",
+        "Windswept Beach": "#eb7d34",
+        "Haunted Creek": "#D26A3A",
+        "Rotwood Swamp": "#5CA66A",
+        "Fungal Marsh": "#4AA4A2",
+      };
+
+      // Calculation Functions
+      function rollsPerAttempt(luck, capacity) {
+        return luck * 0.65 * Math.sqrt(Math.max(0, capacity)) || 0;
+      }
+
+      function chancePerAttempt(baseChance, rolls) {
+        const p = baseChance / 100;
+        return 1 - Math.pow(1 - p, rolls);
+      }
+
+      function attemptsForChance(perAttemptChance, targetChance) {
+        if (!(perAttemptChance > 0) || !(targetChance > 0 && targetChance < 1))
+          return NaN;
+        return Math.log(1 - targetChance) / Math.log(1 - perAttemptChance);
+      }
+
+      function formatOneIn(chance) {
+        if (!(chance > 0)) return "—";
+        const inv = Math.round(1 / chance);
+        if (!Number.isFinite(inv) || inv <= 0) return "—";
+        return `~1 in ${inv.toLocaleString()}`;
+      }
+
+      function formatPercent(value) {
+        return (value * 100).toFixed(4) + "%";
+      }
+
+      function formatNumber(value) {
+        return Number.isFinite(value) ? value.toFixed(2) : "—";
+      }
+
+      // Load Minerals Data
+      async function loadMinerals() {
+        try {
+          const response = await fetch("minerals.json");
+          const data = await response.json();
+          mineralsData = data.minerals.filter(
+            (m) => m.locations && m.locations.length > 0,
+          );
+          mineralsData.sort((a, b) => a.mineral.localeCompare(b.mineral));
+
+          populateLocationFilter();
+          applyFilters();
+        } catch (error) {
+          console.error("Error loading minerals:", error);
+        }
+      }
+
+      // Populate Location Filter
+      function populateLocationFilter() {
+        const locations = new Set();
+        mineralsData.forEach((mineral) => {
+          mineral.locations.forEach((loc) => locations.add(loc.location));
+        });
+
+        const locationFilter = document.getElementById("locationFilter");
+        Array.from(locations)
+          .sort()
+          .forEach((location) => {
+            const option = document.createElement("option");
+            option.value = location;
+            option.textContent = location;
+            if (locationColors[location]) {
+              option.style.color = locationColors[location];
+            }
+            locationFilter.appendChild(option);
+          });
+      }
+
+      // Apply Filters
+      function applyFilters() {
+        const searchTerm = document
+          .getElementById("search")
+          .value.toLowerCase();
+        const rarityFilter = document.getElementById("rarityFilter").value;
+        const locationFilter = document.getElementById("locationFilter").value;
+
+        filteredMinerals = mineralsData.filter((mineral) => {
+          const matchesSearch =
+            !searchTerm || mineral.mineral.toLowerCase().includes(searchTerm);
+          const matchesRarity =
+            !rarityFilter || mineral.rarity === rarityFilter;
+          const matchesLocation =
+            !locationFilter ||
+            mineral.locations.some((loc) => loc.location === locationFilter);
+
+          return matchesSearch && matchesRarity && matchesLocation;
+        });
+
+        populateMineralSelect();
+        if (filteredMinerals.length > 0 && !selectedMineral) {
+          selectMineral(0);
+        } else if (selectedMineral) {
+          const index = filteredMinerals.findIndex(
+            (m) => m.mineral === selectedMineral.mineral,
+          );
+          if (index >= 0) {
+            selectMineral(index);
+          } else if (filteredMinerals.length > 0) {
+            selectMineral(0);
+          }
+        }
+      }
+
+      // Populate Mineral Select
+      function populateMineralSelect() {
+        const select = document.getElementById("mineralSelect");
+        select.innerHTML = "";
+
+        if (filteredMinerals.length === 0) {
+          const option = document.createElement("option");
+          option.textContent = "No minerals found";
+          select.appendChild(option);
+          return;
+        }
+
+        filteredMinerals.forEach((mineral, index) => {
+          const option = document.createElement("option");
+          option.value = index;
+          option.textContent = mineral.mineral;
+          option.className = "font-semibold";
+
+          // Apply color based on rarity
+          const rarityColors = {
+            comun: "#9ca3af",
+            poco_comun: "#34d399",
+            raro: "#60a5fa",
+            epico: "#c084fc",
+            legendario: "#fbbf24",
+            mitico: "#f472b6",
+            exotico: "#f87171",
+          };
+
+          if (rarityColors[mineral.rarity]) {
+            option.style.color = rarityColors[mineral.rarity];
+            option.style.fontWeight = "bold";
+          }
+
+          select.appendChild(option);
+        });
+      }
+
+      // Select Mineral
+      function selectMineral(index) {
+        if (index < 0 || index >= filteredMinerals.length) return;
+
+        selectedMineral = filteredMinerals[index];
+        document.getElementById("mineralSelect").value = index;
+
+        // Update selected mineral display
+        document.getElementById("selectedMineralName").textContent =
+          selectedMineral.mineral;
+
+        const rarityBadge = document.getElementById("selectedMineralRarity");
+        const rarityInfo =
+          rarityColors[selectedMineral.rarity] || rarityColors.comun;
+        rarityBadge.textContent = `${rarityInfo.emoji} ${rarityInfo.name}`;
+        rarityBadge.className = `px-4 py-1 rounded-full text-sm font-bold ${rarityInfo.color}`;
+
+        if (selectedMineral.rarity === "mitico") {
+          document.getElementById("selectedMineralName").className =
+            "text-2xl font-black gradient-mythic";
+        } else {
+          document.getElementById("selectedMineralName").className =
+            "text-2xl font-black text-slate-800 dark:text-slate-100";
+        }
+
+        calculateResults();
+      }
+
+      // Calculate Results
+      function calculateResults() {
+        if (!selectedMineral) return;
+
+        const luck = parseFloat(document.getElementById("luck").value) || 0;
+        const capacity =
+          parseFloat(document.getElementById("capacity").value) || 0;
+        const rolls = rollsPerAttempt(luck, capacity);
+
+        // Update rolls display
+        document.getElementById("rollsPerAttempt").textContent =
+          rolls.toFixed(1);
+
+        // Sort locations by best chance
+        const locations = selectedMineral.locations
+          .map((loc) => {
+            const baseChance = loc.chance_percent;
+            const perAttempt = chancePerAttempt(baseChance, rolls);
+            const attempts50 = attemptsForChance(perAttempt, 0.5);
+            const attempts90 = attemptsForChance(perAttempt, 0.9);
+
+            return {
+              ...loc,
+              baseChance,
+              perAttempt,
+              attempts50,
+              attempts90,
+            };
+          })
+          .sort((a, b) => b.perAttempt - a.perAttempt);
+
+        // Update best location badge
+        if (locations.length > 0) {
+          const best = locations[0];
+          const bestText = advancedMode
+            ? `${best.location} (${formatPercent(best.perAttempt)})`
+            : `${best.location} (${formatOneIn(best.perAttempt)})`;
+          document
+            .getElementById("bestLocationBadge")
+            .querySelector("span:last-child").textContent = bestText;
+        }
+
+        // Populate table
+        const tbody = document.getElementById("resultsTable");
+        tbody.innerHTML = "";
+
+        locations.forEach((loc, index) => {
+          const tr = document.createElement("tr");
+          tr.className =
+            "hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors";
+
+          if (index === 0) {
+            tr.className +=
+              " bg-emerald-50/50 dark:bg-emerald-950/20 border-l-4 border-l-emerald-500";
+          }
+
+          const baseDisplay = advancedMode
+            ? loc.baseChance.toFixed(8) + "%"
+            : formatOneIn(loc.baseChance / 100);
+
+          const attemptDisplay = advancedMode
+            ? formatPercent(loc.perAttempt)
+            : formatOneIn(loc.perAttempt);
+
+          tr.innerHTML = `
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                            ${index === 0 ? '<i data-lucide="trophy" class="w-4 h-4 text-emerald-500"></i>' : ""}
+                            <span class="font-semibold" style="color: ${locationColors[loc.location] || "inherit"}">
+                                ${loc.location}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right font-mono text-slate-600 dark:text-slate-400">${baseDisplay}</td>
+                    <td class="px-6 py-4 text-right font-mono font-semibold text-slate-800 dark:text-slate-200">${attemptDisplay}</td>
+                    <td class="px-6 py-4 text-right font-mono text-slate-600 dark:text-slate-400">${formatNumber(loc.attempts50)}</td>
+                    <td class="px-6 py-4 text-right font-mono text-slate-600 dark:text-slate-400">${formatNumber(loc.attempts90)}</td>
+                `;
+
+          tbody.appendChild(tr);
+        });
+
+        lucide.createIcons();
+      }
+
+      // Event Listeners
+      document
+        .getElementById("luck")
+        .addEventListener("input", calculateResults);
+      document
+        .getElementById("capacity")
+        .addEventListener("input", calculateResults);
+      document.getElementById("search").addEventListener("input", applyFilters);
+      document
+        .getElementById("rarityFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("locationFilter")
+        .addEventListener("change", applyFilters);
+      document
+        .getElementById("mineralSelect")
+        .addEventListener("change", (e) => {
+          selectMineral(parseInt(e.target.value));
+        });
+
+      document
+        .getElementById("advancedToggle")
+        .addEventListener("click", () => {
+          advancedMode = !advancedMode;
+          const btn = document.getElementById("advancedToggle");
+          if (advancedMode) {
+            btn.classList.add("bg-blue-500", "text-white");
+            btn.classList.remove(
+              "bg-slate-100",
+              "dark:bg-slate-700",
+              "text-slate-700",
+              "dark:text-slate-300",
+            );
+          } else {
+            btn.classList.remove("bg-blue-500", "text-white");
+            btn.classList.add(
+              "bg-slate-100",
+              "dark:bg-slate-700",
+              "text-slate-700",
+              "dark:text-slate-300",
+            );
+          }
+          calculateResults();
+        });
+
+      // Initialize
+      loadMinerals();
+    </script>
+  </body>
+</html>
