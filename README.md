@@ -28,11 +28,13 @@ A modern, responsive drop rate calculator for the Roblox game **Prospecting**. C
 ## 🚀 Usage
 
 ### Online Version
+
 Simply visit the [**Live Demo**](https://naufaljct48.github.io/prospecting-roblox-calculator/) and start calculating!
 
 ### Local Development
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/naufaljct48/prospecting-roblox-calculator.git
    cd prospecting-roblox-calculator
@@ -53,16 +55,19 @@ Simply visit the [**Live Demo**](https://naufaljct48.github.io/prospecting-roblo
 The project includes an automated web scraper to fetch the latest mineral data from the [Prospecting Wiki](https://prospecting.miraheze.org/wiki/Minerals).
 
 ### Prerequisites
+
 ```bash
 npm install
 ```
 
 ### Run Scraper
+
 ```bash
 npm run scrape
 ```
 
 The scraper will:
+
 - ✅ Fetch all minerals from the wiki
 - ✅ Extract location and drop rate data
 - ✅ Automatically detect rarity from infoboxes
@@ -105,6 +110,7 @@ chance_per_attempt = 1 - (1 - base_chance)^rolls
 ```
 
 This gives you:
+
 - **Per Attempt %** - Chance per single prospecting attempt
 - **Attempts for 50%** - How many attempts for 50% chance
 - **Attempts for 90%** - How many attempts for 90% chance
@@ -116,6 +122,7 @@ This gives you:
 ## 🤝 Contributing
 
 Contributions are welcome! Feel free to:
+
 - Report bugs
 - Suggest new features
 - Submit pull requests
