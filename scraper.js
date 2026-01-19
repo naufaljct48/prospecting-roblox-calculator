@@ -112,9 +112,10 @@ const fs = require("fs");
 
       if (locationsList && locationsList.length) {
         locationsList.find("li").each((i, elem) => {
-          // Extract text, but try to get link text first for location name
-          const link = $(elem).find("a[title]").first();
-          const locationName = link.length ? link.attr("title") : null;
+          // Get location name from <a> text content (NOT title attribute)
+          // Because title is the wiki page name, text is the actual location name
+          const link = $(elem).find("a").first();
+          const locationName = link.length ? link.text().trim() : null;
           const fullText = $(elem).text().trim();
 
           // Parse the percentage
@@ -122,7 +123,7 @@ const fs = require("fs");
 
           if (locationName && percentMatch) {
             locations.push({
-              location: locationName.trim(),
+              location: locationName,
               chance_percent: parseFloat(percentMatch[1]),
             });
           }

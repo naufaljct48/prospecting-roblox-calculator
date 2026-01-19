@@ -512,30 +512,37 @@
         },
       };
 
-      // Location Colors
+      // Location Colors (with gradients from wiki)
       const locationColors = {
-        "Abyssal Depths": "#4B0082",
-        "Azuralite Oasis": "#1aa7ff",
-        "Crystal Cavern River": "#2e7df7",
-        "Crystal Caverns": "#1aa7ff",
-        "Deeproot Spring": "#b7ca00",
-        "Fortune River": "#f1c232",
-        "Fortune River Delta": "#00bcd4",
-        "Frostbite River": "#56a8ff",
-        "Frostbite Waterfall": "#20c4e6",
-        "Frozen Peak": "#6a3cff",
-        "Infernal Heart": "#a31717",
-        "Overgrown Grotto": "#1db14a",
-        "Rubble Creek Deposits": "#9b7b5f",
-        "Rubble Creek Sands": "#caa062",
-        "Sunset Beach": "#f39c12",
-        "The Magma Furnace": "#d32f2f",
-        "The Void": "#bfbfbf",
-        "Volcanic Sands": "#ff7a00",
-        "Windswept Beach": "#eb7d34",
-        "Haunted Creek": "#D26A3A",
-        "Rotwood Swamp": "#5CA66A",
-        "Fungal Marsh": "#4AA4A2",
+        "Abyssal Depths":
+          "linear-gradient(90deg,#0a0d3a,#2a0f6a,#4b1291,#7a29d4)",
+        "Azuralite Oasis": "linear-gradient(90deg,#3affb7,#05d694)",
+        "Crystal Cavern River": "linear-gradient(90deg,#3ca5f6,#0989f5)",
+        "Crystal Caverns": "linear-gradient(90deg,#3ca5f6,#0989f5)",
+        "Deeproot Spring": "linear-gradient(90deg,#d0ff00,#9abd00,#83a100)",
+        "Fortune River": "linear-gradient(90deg,#e8a200,#f2e935)",
+        "Fortune River Delta": "linear-gradient(90deg,#99d58c,#70c476)",
+        "Frostbite River": "linear-gradient(90deg,#90c9ff,#5eaaf4)",
+        "Frostbite Waterfall": "linear-gradient(90deg,#348FFF,#1762C2)",
+        "Frozen Peak": "linear-gradient(90deg,#6640FF,#441EDD)",
+        "Infernal Heart": "linear-gradient(90deg,#cc0e00,#520000)",
+        "Overgrown Grotto": "linear-gradient(90deg,#00d11a,#009412,#01590c)",
+        "Rubble Creek Deposits": "linear-gradient(90deg,#aadeff,#81a1d6)",
+        "Rubble Creek Sands": "linear-gradient(90deg,#ecc183,#ffbc79)",
+        "Sunset Beach": "linear-gradient(90deg,#ffa977,#f58e26)",
+        "The Magma Furnace": "linear-gradient(90deg,#db4500,#b50000)",
+        "The Void": "linear-gradient(90deg,#000000,#ffffff)",
+        "Volcanic Sands": "linear-gradient(90deg,#ff8400,#ffbe3b)",
+        "Volcanic Springs": "linear-gradient(90deg,#ebb915,#4af7c0,#4564ed)",
+        "Windswept Beach": "linear-gradient(90deg,#ffa977,#f58e26)",
+        "Haunted Creek":
+          "linear-gradient(90deg,#66351b,#b95f2a,#fe813a,#ff823a)",
+        "Rotwood Swamp": "linear-gradient(90deg,#5BF27A,#1A8E3A)",
+        "Fungal Marsh": "linear-gradient(90deg,#1a4340,#3e9c95)",
+        "Enchanted Ruins": "linear-gradient(#ebc807,#a3eb07,#f2cf5a,#ebe707)",
+        "Timelocked Sanctuary":
+          "linear-gradient(90deg,#03fc6f,#03fc80,#3fd9a5,#52bf94)",
+        "North Pole": "linear-gradient(90deg,#064b22,#0fa34a,#b30000,#ff4141)",
       };
 
       // Calculation Functions
@@ -600,9 +607,7 @@
             const option = document.createElement("option");
             option.value = location;
             option.textContent = location;
-            if (locationColors[location]) {
-              option.style.color = locationColors[location];
-            }
+            option.className = "font-semibold";
             locationFilter.appendChild(option);
           });
       }
@@ -772,11 +777,16 @@
             ? formatPercent(loc.perAttempt)
             : formatOneIn(loc.perAttempt);
 
+          const locationGradient = locationColors[loc.location];
+          const locationStyle = locationGradient
+            ? `background: ${locationGradient}; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700;`
+            : "color: inherit; font-weight: 600;";
+
           tr.innerHTML = `
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-2">
                             ${index === 0 ? '<i data-lucide="trophy" class="w-4 h-4 text-emerald-500"></i>' : ""}
-                            <span class="font-semibold" style="color: ${locationColors[loc.location] || "inherit"}">
+                            <span style="${locationStyle}">
                                 ${loc.location}
                             </span>
                         </div>
